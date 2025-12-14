@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern, beautiful todo list application with full CRUD functionality. Organize your tasks efficiently with an intuitive interface.">
+    <title>Todo List - Organize Your Tasks</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="title-icon">✓</span>
+                My Tasks
+            </h1>
+            <p class="subtitle">Stay organized and productive</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Add Todo Form -->
+            <form id="todo-form" class="todo-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="todo-input" 
+                        class="todo-input" 
+                        placeholder="What needs to be done?"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" id="add-todo-btn" class="btn btn-primary">
+                        <span class="btn-icon">+</span>
+                        Add Task
+                    </button>
+                </div>
+            </form>
+
+            <!-- Filter Buttons -->
+            <div class="filter-container">
+                <button id="filter-all" class="filter-btn active" data-filter="all">
+                    All <span id="count-all" class="count-badge">0</span>
+                </button>
+                <button id="filter-active" class="filter-btn" data-filter="active">
+                    Active <span id="count-active" class="count-badge">0</span>
+                </button>
+                <button id="filter-completed" class="filter-btn" data-filter="completed">
+                    Completed <span id="count-completed" class="count-badge">0</span>
+                </button>
+            </div>
+
+            <!-- Todo List -->
+            <ul id="todo-list" class="todo-list">
+                <!-- Todos will be dynamically added here -->
+            </ul>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📝</div>
+                <p class="empty-text">No tasks yet. Add one to get started!</p>
+            </div>
+
+            <!-- Clear Completed Button -->
+            <div id="clear-completed-container" class="clear-completed-container" style="display: none;">
+                <button id="clear-completed-btn" class="btn btn-secondary">
+                    Clear Completed
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Task</h2>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <form id="edit-form" class="edit-form">
+                <input 
+                    type="text" 
+                    id="edit-input" 
+                    class="edit-input" 
+                    required
+                >
+                <div class="modal-actions">
+                    <button type="button" id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="save-edit-btn" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
